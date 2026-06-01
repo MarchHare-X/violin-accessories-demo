@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Violin Accessories Studio</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Violin Accessories Studio home">
+      <span class="brand-mark">V</span>
+      <span>Violin Accessories Studio</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Site tools">
+      <div class="language-switcher" aria-label="Language selection">
+        <button class="language-button is-active" type="button" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button class="language-button" type="button" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+      </div>
+      <a class="cart-link" href="./cart.html" aria-label="Open shopping cart">
+        <span class="cart-icon" aria-hidden="true"></span>
+        <span data-i18n="cart">Cart</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-heading">
+        <p class="eyebrow" data-i18n="eyebrow">Selected accessories for violin players</p>
+        <h1 data-i18n="heroTitle">Choose a collection</h1>
+        <p class="hero-text" data-i18n="heroText">Browse premium violin strings and rosin categories prepared for a future online shop.</p>
+      </div>
+
+      <div class="category-grid hero-category-grid">
+        <a class="category-card feature-card" id="pirastro" href="#products">
+          <span class="logo-placeholder">Logo</span>
+          <span class="category-type" data-i18n="strings">Strings</span>
+          <strong>Pirastro</strong>
+          <small data-i18n="pirastroDesc">Strings and accessories</small>
+        </a>
+        <a class="category-card feature-card" id="thomastik" href="#products">
+          <span class="logo-placeholder">Logo</span>
+          <span class="category-type" data-i18n="strings">Strings</span>
+          <strong>Thomastik</strong>
+          <small data-i18n="thomastikDesc">Orchestral strings</small>
+        </a>
+        <a class="category-card feature-card" id="larsen" href="#products">
+          <span class="logo-placeholder">Logo</span>
+          <span class="category-type" data-i18n="strings">Strings</span>
+          <strong>Larsen</strong>
+          <small data-i18n="larsenDesc">Violin string sets</small>
+        </a>
+        <div class="category-card feature-card rosin-card rosin-category" id="rosin">
+          <button class="rosin-trigger" type="button" aria-expanded="false">
+            <span class="logo-placeholder">Logo</span>
+            <span class="category-type" data-i18n="rosinType">Rosin</span>
+            <strong data-i18n="rosin">Rosin</strong>
+            <small data-i18n="rosinDesc">Brand A · Brand B · Brand C</small>
+          </button>
+          <div class="rosin-menu" aria-label="Rosin brands">
+            <a href="#rosin-a">Brand A</a>
+            <a href="#rosin-b">Brand B</a>
+            <a href="#rosin-c">Brand C</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collections" id="collections" aria-labelledby="collections-title">
+      <div class="section-heading">
+        <p class="eyebrow">Collections</p>
+        <h2 id="collections-title" data-i18n="sampleHeading">Sample product layout</h2>
+      </div>
+      <p class="section-note" data-i18n="sampleText">The same structure can later become a product list for each collection.</p>
+    </section>
+
+    <section class="products" id="products" aria-labelledby="products-title">
+      <div class="section-heading">
+        <p class="eyebrow">Demo products</p>
+        <h2 id="products-title">Featured accessories</h2>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image" aria-label="Placeholder image for Pirastro string set">
+            <span>Image</span>
+          </div>
+          <div class="product-info">
+            <p class="product-brand">Pirastro</p>
+            <h3 data-i18n="product1">Violin String Set</h3>
+            <p data-i18n="product1Text">Premium string selection for expressive tone.</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image" aria-label="Placeholder image for Thomastik string set">
+            <span>Image</span>
+          </div>
+          <div class="product-info">
+            <p class="product-brand">Thomastik</p>
+            <h3 data-i18n="product2">Orchestral Strings</h3>
+            <p data-i18n="product2Text">Reliable strings for daily practice and performance.</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image" aria-label="Placeholder image for Larsen string set">
+            <span>Image</span>
+          </div>
+          <div class="product-info">
+            <p class="product-brand">Larsen</p>
+            <h3 data-i18n="product3">Soloist String Set</h3>
+            <p data-i18n="product3Text">Balanced response with a refined classical sound.</p>
+          </div>
+        </article>
+
+        <article class="product-card" id="rosin-a">
+          <div class="product-image" aria-label="Placeholder image for rosin">
+            <span>Image</span>
+          </div>
+          <div class="product-info">
+            <p class="product-brand">Rosin</p>
+            <h3 data-i18n="product4">Rosin Selection</h3>
+            <p data-i18n="product4Text">Everyday rosin options for different playing styles.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="rosin-c">
+    <div>
+      <p class="footer-title">Violin Accessories Studio</p>
+      <p data-i18n="footerText">Demo homepage for local editing and future product expansion.</p>
+    </div>
+    <address class="contact-list">
+      <a href="mailto:hello@example.com">hello@example.com</a>
+      <a href="tel:+70000000000">+7 000 000 00 00</a>
+    </address>
+  </footer>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
