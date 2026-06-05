@@ -53,6 +53,7 @@ const products = {
 
 const translations = {
   en: {
+    brandName: "MuzMagCN",
     cart: "Cart",
     eyebrow: "Selected accessories for violin players",
     heroTitle: "Choose a collection",
@@ -77,6 +78,7 @@ const translations = {
     footerText: "Demo homepage for local editing and future product expansion."
   },
   ru: {
+    brandName: "МузМаг Китай",
     cart: "Корзина",
     eyebrow: "Аксессуары для скрипачей",
     heroTitle: "Выберите коллекцию",

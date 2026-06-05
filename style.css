@@ -64,6 +64,11 @@ a {
   font-size: 23px;
 }
 
+.brand-name {
+  font-size: 25px;
+  line-height: 1;
+}
+
 .main-nav {
   display: flex;
   align-items: center;
@@ -807,7 +812,7 @@ a.catalog-item:hover {
 
 .string-table {
   width: 100%;
-  min-width: 920px;
+  min-width: 1040px;
   border-collapse: collapse;
   font-size: 14px;
 }
@@ -833,6 +838,45 @@ a.catalog-item:hover {
 
 .set-total-row {
   background: #f8f3ea;
+}
+
+.tailpiece-end {
+  display: grid;
+  grid-template-columns: 36px 64px 72px;
+  align-items: center;
+  gap: 18px;
+  min-width: 208px;
+}
+
+.tailpiece-dot {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.tailpiece-icon {
+  width: 64px;
+  height: 42px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.tailpiece-color {
+  display: block;
+  width: 72px;
+  height: 30px;
+}
+
+.swatch-blue {
+  background: #075fb3;
+}
+
+.swatch-green {
+  background: #087f4f;
+}
+
+.swatch-yellow {
+  background: #f6c100;
 }
 
 .table-add {
