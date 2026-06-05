@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALPHAYUE AL100 | Violin Accessories Studio</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Violin Accessories Studio home">
+      <span class="brand-mark">V</span>
+      <span>Violin Accessories Studio</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Site tools">
+      <a class="plain-link" href="./thomastik.html">Thomastik</a>
+      <a class="cart-link" href="./cart.html" aria-label="Open shopping cart">
+        <span class="cart-icon" aria-hidden="true"></span>
+        <span>Cart</span>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="product-detail">
+      <div class="detail-gallery">
+        <div class="detail-image product-photo">
+          <img src="./assets/thomastik/alphayue/alphayue-set-front.jpg" alt="Thomastik Alphayue AL100 violin strings package">
+        </div>
+        <div class="thumbnail-row">
+          <img src="./assets/thomastik/alphayue/alphayue-set-back.jpg" alt="Thomastik Alphayue AL100 package back specifications">
+          <img src="./assets/thomastik/alphayue/alphayue-silk-chart.jpg" alt="Thomastik Alphayue violin string silk color chart">
+        </div>
+      </div>
+
+      <div class="detail-copy">
+        <p class="eyebrow">Thomastik violin strings</p>
+        <h1>ALPHAYUE</h1>
+        <p class="hero-text">AL100 is a 4/4 violin string set designed for students, with synthetic core lower strings and a tin-plated carbon steel E string.</p>
+
+        <div class="purchase-panel">
+          <p class="price" data-selected-price>$35.00</p>
+          <label class="field-label" for="product-option">Select item</label>
+          <select id="product-option" class="product-select" data-product-select>
+            <option value="alphayue-set-al100">Full set AL100 - $35.00</option>
+            <option value="alphayue-al01">AL01 E string - $8.00</option>
+            <option value="alphayue-al02">AL02 A string - $9.00</option>
+            <option value="alphayue-al03">AL03 D string - $9.00</option>
+            <option value="alphayue-al04">AL04 G string - $11.00</option>
+          </select>
+
+          <label class="field-label" for="quantity">Quantity</label>
+          <div class="quantity-row">
+            <input id="quantity" class="quantity-input" type="number" min="1" value="1">
+            <button class="button primary" type="button" data-add-to-cart data-product-select-button>Add to cart</button>
+          </div>
+          <p class="cart-message" data-cart-message aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section" aria-labelledby="alphayue-spec-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AL100 data</p>
+          <h2 id="alphayue-spec-title">Technical table and single strings</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="string-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Pitch</th>
+              <th>No.</th>
+              <th>Core</th>
+              <th>Winding</th>
+              <th>Tension</th>
+              <th>Price</th>
+              <th>Buy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AL01</strong></td>
+              <td>e2 / mi2</td>
+              <td>I</td>
+              <td>Carbon steel</td>
+              <td>Tin plated</td>
+              <td>7.9kg / 17.4lb</td>
+              <td>$8.00</td>
+              <td><button class="table-add" type="button" data-add-to-cart data-product-id="alphayue-al01">Add</button></td>
+            </tr>
+            <tr>
+              <td><strong>AL02</strong></td>
+              <td>a1 / la1</td>
+              <td>II</td>
+              <td>Synthetic core</td>
+              <td>Aluminum wound</td>
+              <td>5.5kg / 12.1lb</td>
+              <td>$9.00</td>
+              <td><button class="table-add" type="button" data-add-to-cart data-product-id="alphayue-al02">Add</button></td>
+            </tr>
+            <tr>
+              <td><strong>AL03</strong></td>
+              <td>d1 / re1</td>
+              <td>III</td>
+              <td>Synthetic core</td>
+              <td>Aluminum wound</td>
+              <td>4.5kg / 9.9lb</td>
+              <td>$9.00</td>
+              <td><button class="table-add" type="button" data-add-to-cart data-product-id="alphayue-al03">Add</button></td>
+            </tr>
+            <tr>
+              <td><strong>AL04</strong></td>
+              <td>g / sol</td>
+              <td>IV</td>
+              <td>Synthetic core</td>
+              <td>Silver wound</td>
+              <td>4.5kg / 9.9lb</td>
+              <td>$11.00</td>
+              <td><button class="table-add" type="button" data-add-to-cart data-product-id="alphayue-al04">Add</button></td>
+            </tr>
+            <tr class="set-total-row">
+              <td><strong>AL100</strong></td>
+              <td colspan="4">Full 4/4 set: AL01, AL02, AL03, AL04</td>
+              <td>22.4kg / 49.3lb</td>
+              <td>$35.00</td>
+              <td><button class="table-add" type="button" data-add-to-cart data-product-id="alphayue-set-al100">Add</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p class="footer-title">Violin Accessories Studio</p>
+      <p>ALPHAYUE AL100 product group demo.</p>
+    </div>
+    <address class="contact-list">
+      <a href="mailto:hello@example.com">hello@example.com</a>
+      <a href="tel:+70000000000">+7 000 000 00 00</a>
+    </address>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+</body>
+</html>

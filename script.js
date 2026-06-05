@@ -14,6 +14,41 @@ const products = {
     brand: "Thomastik",
     description: "Violin string set · 4/4 · Medium",
     price: 48
+  },
+  "alphayue-set-al100": {
+    id: "alphayue-set-al100",
+    name: "ALPHAYUE AL100",
+    brand: "Thomastik",
+    description: "Full violin string set · 4/4 · AL01, AL02, AL03, AL04",
+    price: 35
+  },
+  "alphayue-al01": {
+    id: "alphayue-al01",
+    name: "ALPHAYUE AL01",
+    brand: "Thomastik",
+    description: "E string · Carbon steel · Tin plated",
+    price: 8
+  },
+  "alphayue-al02": {
+    id: "alphayue-al02",
+    name: "ALPHAYUE AL02",
+    brand: "Thomastik",
+    description: "A string · Synthetic core · Aluminum wound",
+    price: 9
+  },
+  "alphayue-al03": {
+    id: "alphayue-al03",
+    name: "ALPHAYUE AL03",
+    brand: "Thomastik",
+    description: "D string · Synthetic core · Aluminum wound",
+    price: 9
+  },
+  "alphayue-al04": {
+    id: "alphayue-al04",
+    name: "ALPHAYUE AL04",
+    brand: "Thomastik",
+    description: "G string · Synthetic core · Silver wound",
+    price: 11
   }
 };
 
@@ -292,14 +327,25 @@ document.addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-add-to-cart]");
   if (addButton) {
     const quantityInput = document.querySelector("#quantity");
-    const quantity = Math.max(1, Number(quantityInput?.value || 1));
-    addToCart(addButton.dataset.productId, quantity);
+    const quantity = addButton.closest(".table-wrap")
+      ? 1
+      : Math.max(1, Number(quantityInput?.value || 1));
+    const select = document.querySelector("[data-product-select]");
+    const productId = addButton.hasAttribute("data-product-select-button")
+      ? select?.value
+      : addButton.dataset.productId;
+
+    if (!productId || !products[productId]) {
+      return;
+    }
+
+    addToCart(productId, quantity);
 
     const message = document.querySelector("[data-cart-message]");
     if (message) {
       message.textContent = `Added ${quantity} to cart.`;
     }
-    showToast(`${products[addButton.dataset.productId].name} added to cart`);
+    showToast(`${products[productId].name} added to cart`);
   }
 
   const increaseButton = event.target.closest("[data-cart-increase]");
@@ -372,6 +418,17 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeConfirmDialog();
   }
+});
+
+document.querySelectorAll("[data-product-select]").forEach((select) => {
+  const priceElement = document.querySelector("[data-selected-price]");
+
+  select.addEventListener("change", () => {
+    const product = products[select.value];
+    if (product && priceElement) {
+      priceElement.textContent = formatPrice(product.price);
+    }
+  });
 });
 
 let savedLanguage = null;
