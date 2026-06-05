@@ -352,7 +352,7 @@ h3 {
   border-color: rgba(181, 138, 69, 0.48);
 }
 
-.rosin-trigger {
+.category-trigger {
   display: grid;
   gap: 14px;
   width: 100%;
@@ -366,7 +366,7 @@ h3 {
   cursor: pointer;
 }
 
-.rosin-menu {
+.category-menu {
   position: absolute;
   top: calc(100% - 8px);
   left: 26px;
@@ -384,7 +384,7 @@ h3 {
   transition: opacity 160ms ease, transform 160ms ease;
 }
 
-.rosin-menu::before {
+.category-menu::before {
   position: absolute;
   right: 0;
   bottom: 100%;
@@ -393,22 +393,22 @@ h3 {
   content: "";
 }
 
-.rosin-category:hover .rosin-menu,
-.rosin-category:focus-within .rosin-menu,
-.rosin-category.is-open .rosin-menu {
+.category-dropdown:hover .category-menu,
+.category-dropdown:focus-within .category-menu,
+.category-dropdown.is-open .category-menu {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
 }
 
-.rosin-menu a {
+.category-menu a {
   padding: 12px;
   border-radius: 6px;
   color: var(--muted);
   font-weight: 700;
 }
 
-.rosin-menu a:hover {
+.category-menu a:hover {
   color: var(--ink);
   background: #f5f1ea;
 }
@@ -1181,7 +1181,7 @@ a.catalog-item:hover {
     min-height: 260px;
   }
 
-  .rosin-menu {
+  .category-menu {
     position: static;
     margin-top: 10px;
     opacity: 1;

@@ -1,7 +1,6 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
-const rosinCategory = document.querySelector(".rosin-category");
-const rosinTrigger = document.querySelector(".rosin-trigger");
+const categoryDropdowns = document.querySelectorAll(".category-dropdown");
 const languageButtons = document.querySelectorAll(".language-button");
 const cartKey = "violinAccessoriesCart";
 let toastTimer = null;
@@ -61,9 +60,9 @@ const translations = {
     strings: "Strings",
     rosinType: "Rosin",
     rosin: "Rosin",
-    pirastroDesc: "Strings and accessories",
-    thomastikDesc: "Orchestral strings",
-    larsenDesc: "Violin string sets",
+    pirastroDesc: "Violin · Viola · Cello · Contrabass",
+    thomastikDesc: "Violin · Viola · Cello · Contrabass",
+    larsenDesc: "Violin · Viola · Cello",
     rosinDesc: "Brand A · Brand B · Brand C",
     sampleHeading: "Sample product layout",
     sampleText: "The same structure can later become a product list for each collection.",
@@ -85,9 +84,9 @@ const translations = {
     strings: "Струны",
     rosinType: "Канифоль",
     rosin: "Канифоль",
-    pirastroDesc: "Струны и аксессуары",
-    thomastikDesc: "Оркестровые струны",
-    larsenDesc: "Комплекты струн для скрипки",
+    pirastroDesc: "Скрипка · Альт · Виолончель · Контрабас",
+    thomastikDesc: "Скрипка · Альт · Виолончель · Контрабас",
+    larsenDesc: "Скрипка · Альт · Виолончель",
     rosinDesc: "Brand A · Brand B · Brand C",
     sampleHeading: "Пример витрины товаров",
     sampleText: "Эту структуру позже можно превратить в список товаров для каждой коллекции.",
@@ -110,28 +109,39 @@ if (menuToggle && mainNav) {
   });
 }
 
-if (rosinTrigger && rosinCategory) {
-  rosinTrigger.addEventListener("click", () => {
-    const isOpen = rosinCategory.classList.toggle("is-open");
-    rosinTrigger.setAttribute("aria-expanded", String(isOpen));
+categoryDropdowns.forEach((dropdown) => {
+  const trigger = dropdown.querySelector(".category-trigger");
+
+  if (!trigger) {
+    return;
+  }
+
+  trigger.addEventListener("click", () => {
+    const isOpen = dropdown.classList.toggle("is-open");
+    trigger.setAttribute("aria-expanded", String(isOpen));
   });
 
-  rosinCategory.addEventListener("mouseenter", () => {
-    rosinTrigger.setAttribute("aria-expanded", "true");
+  dropdown.addEventListener("mouseenter", () => {
+    trigger.setAttribute("aria-expanded", "true");
   });
 
-  rosinCategory.addEventListener("mouseleave", () => {
-    rosinCategory.classList.remove("is-open");
-    rosinTrigger.setAttribute("aria-expanded", "false");
+  dropdown.addEventListener("mouseleave", () => {
+    dropdown.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
   });
+});
 
-  document.addEventListener("click", (event) => {
-    if (!rosinCategory.contains(event.target)) {
-      rosinCategory.classList.remove("is-open");
-      rosinTrigger.setAttribute("aria-expanded", "false");
+document.addEventListener("click", (event) => {
+  categoryDropdowns.forEach((dropdown) => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.classList.remove("is-open");
+      const trigger = dropdown.querySelector(".category-trigger");
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+      }
     }
   });
-}
+});
 
 function setLanguage(language) {
   const dictionary = translations[language] || translations.en;

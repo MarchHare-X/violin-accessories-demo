@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Violin Accessories Studio</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="site-header">
@@ -40,32 +40,55 @@
       </div>
 
       <div class="category-grid hero-category-grid">
-        <a class="category-card feature-card" id="pirastro" href="#products">
-          <span class="logo-placeholder">Logo</span>
-          <span class="category-type" data-i18n="strings">Strings</span>
-          <strong>Pirastro</strong>
-          <small data-i18n="pirastroDesc">Strings and accessories</small>
-        </a>
-        <a class="category-card feature-card" id="thomastik" href="./thomastik.html">
-          <span class="logo-placeholder">Logo</span>
-          <span class="category-type" data-i18n="strings">Strings</span>
-          <strong>Thomastik</strong>
-          <small data-i18n="thomastikDesc">Orchestral strings</small>
-        </a>
-        <a class="category-card feature-card" id="larsen" href="#products">
-          <span class="logo-placeholder">Logo</span>
-          <span class="category-type" data-i18n="strings">Strings</span>
-          <strong>Larsen</strong>
-          <small data-i18n="larsenDesc">Violin string sets</small>
-        </a>
-        <div class="category-card feature-card rosin-card rosin-category" id="rosin">
-          <button class="rosin-trigger" type="button" aria-expanded="false">
+        <div class="category-card feature-card category-dropdown" id="pirastro">
+          <button class="category-trigger" type="button" aria-expanded="false">
+            <span class="logo-placeholder">Logo</span>
+            <span class="category-type" data-i18n="strings">Strings</span>
+            <strong>Pirastro</strong>
+            <small data-i18n="pirastroDesc">Violin · Viola · Cello · Contrabass</small>
+          </button>
+          <div class="category-menu" aria-label="Pirastro instruments">
+            <a href="#products">Violin</a>
+            <a href="#products">Viola</a>
+            <a href="#products">Cello</a>
+            <a href="#products">Contrabass</a>
+          </div>
+        </div>
+        <div class="category-card feature-card category-dropdown" id="thomastik">
+          <button class="category-trigger" type="button" aria-expanded="false">
+            <span class="logo-placeholder">Logo</span>
+            <span class="category-type" data-i18n="strings">Strings</span>
+            <strong>Thomastik</strong>
+            <small data-i18n="thomastikDesc">Violin · Viola · Cello · Contrabass</small>
+          </button>
+          <div class="category-menu" aria-label="Thomastik instruments">
+            <a href="./thomastik.html">Violin</a>
+            <a href="#products">Viola</a>
+            <a href="#products">Cello</a>
+            <a href="#products">Contrabass</a>
+          </div>
+        </div>
+        <div class="category-card feature-card category-dropdown" id="larsen">
+          <button class="category-trigger" type="button" aria-expanded="false">
+            <span class="logo-placeholder">Logo</span>
+            <span class="category-type" data-i18n="strings">Strings</span>
+            <strong>Larsen</strong>
+            <small data-i18n="larsenDesc">Violin · Viola · Cello</small>
+          </button>
+          <div class="category-menu" aria-label="Larsen instruments">
+            <a href="#products">Violin</a>
+            <a href="#products">Viola</a>
+            <a href="#products">Cello</a>
+          </div>
+        </div>
+        <div class="category-card feature-card rosin-card category-dropdown" id="rosin">
+          <button class="category-trigger" type="button" aria-expanded="false">
             <span class="logo-placeholder">Logo</span>
             <span class="category-type" data-i18n="rosinType">Rosin</span>
             <strong data-i18n="rosin">Rosin</strong>
             <small data-i18n="rosinDesc">Brand A · Brand B · Brand C</small>
           </button>
-          <div class="rosin-menu" aria-label="Rosin brands">
+          <div class="category-menu" aria-label="Rosin brands">
             <a href="#rosin-a">Brand A</a>
             <a href="#rosin-b">Brand B</a>
             <a href="#rosin-c">Brand C</a>
@@ -147,6 +170,6 @@
     </address>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
