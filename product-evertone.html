@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVERTONE | Violin Accessories Studio</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Violin Accessories Studio home">
+      <span class="brand-mark">V</span>
+      <span>Violin Accessories Studio</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Site tools">
+      <a class="plain-link" href="./thomastik.html">Thomastik</a>
+      <a class="cart-link" href="./cart.html" aria-label="Open shopping cart">
+        <span class="cart-icon" aria-hidden="true"></span>
+        <span>Cart</span>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="product-detail">
+      <div class="detail-gallery">
+        <div class="detail-image">
+          <span>Product image placeholder</span>
+        </div>
+      </div>
+
+      <div class="detail-copy">
+        <p class="eyebrow">Thomastik violin strings</p>
+        <h1>EVERTONE</h1>
+        <p class="hero-text">A demo product detail page for a full violin string set, with room for authorized product images, exact specifications, and local pricing.</p>
+
+        <div class="purchase-panel">
+          <p class="price">$48.00</p>
+          <label class="field-label" for="quantity">Quantity</label>
+          <div class="quantity-row">
+            <input id="quantity" class="quantity-input" type="number" min="1" value="1">
+            <button class="button primary" type="button" data-add-to-cart data-product-id="evertone">Add to cart</button>
+          </div>
+          <p class="cart-message" data-cart-message aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section" aria-labelledby="spec-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Parameters</p>
+          <h2 id="spec-title">Product specifications</h2>
+        </div>
+      </div>
+
+      <div class="spec-layout">
+        <div class="spec-card">
+          <h3>Set overview</h3>
+          <dl class="spec-list">
+            <div>
+              <dt>Instrument</dt>
+              <dd>Violin</dd>
+            </div>
+            <div>
+              <dt>Size</dt>
+              <dd>4/4</dd>
+            </div>
+            <div>
+              <dt>Gauge</dt>
+              <dd>Medium</dd>
+            </div>
+            <div>
+              <dt>Set contents</dt>
+              <dd>E · A · D · G</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="spec-card">
+          <h3>String details</h3>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>String</th>
+                <th>Core</th>
+                <th>Winding</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>E</td>
+                <td>Steel</td>
+                <td>Plain steel</td>
+              </tr>
+              <tr>
+                <td>A</td>
+                <td>Synthetic</td>
+                <td>Aluminum</td>
+              </tr>
+              <tr>
+                <td>D</td>
+                <td>Synthetic</td>
+                <td>Silver</td>
+              </tr>
+              <tr>
+                <td>G</td>
+                <td>Synthetic</td>
+                <td>Silver</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spec-card tone-card">
+          <h3>Tone profile</h3>
+          <div class="tone-row">
+            <span>Warm</span>
+            <div class="tone-meter"><span style="width: 72%"></span></div>
+          </div>
+          <div class="tone-row">
+            <span>Brilliant</span>
+            <div class="tone-meter"><span style="width: 64%"></span></div>
+          </div>
+          <div class="tone-row">
+            <span>Response</span>
+            <div class="tone-meter"><span style="width: 82%"></span></div>
+          </div>
+          <p class="spec-note">Demo values for layout only. Replace with verified product data before publishing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p class="footer-title">Violin Accessories Studio</p>
+      <p>Product detail demo with custom parameter display.</p>
+    </div>
+    <address class="contact-list">
+      <a href="mailto:hello@example.com">hello@example.com</a>
+      <a href="tel:+70000000000">+7 000 000 00 00</a>
+    </address>
+  </footer>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>

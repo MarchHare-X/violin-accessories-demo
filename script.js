@@ -3,6 +3,19 @@ const mainNav = document.querySelector(".main-nav");
 const rosinCategory = document.querySelector(".rosin-category");
 const rosinTrigger = document.querySelector(".rosin-trigger");
 const languageButtons = document.querySelectorAll(".language-button");
+const cartKey = "violinAccessoriesCart";
+let toastTimer = null;
+let pendingCartAction = null;
+
+const products = {
+  evertone: {
+    id: "evertone",
+    name: "EVERTONE",
+    brand: "Thomastik",
+    description: "Violin string set · 4/4 · Medium",
+    price: 48
+  }
+};
 
 const translations = {
   en: {
@@ -55,10 +68,12 @@ const translations = {
   }
 };
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("is-open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+}
 
 if (rosinTrigger && rosinCategory) {
   rosinTrigger.addEventListener("click", () => {
@@ -99,6 +114,167 @@ function setLanguage(language) {
   });
 }
 
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem(cartKey)) || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  try {
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+  } catch (error) {
+    return;
+  }
+}
+
+function formatPrice(value) {
+  return `$${value.toFixed(2)}`;
+}
+
+function updateCartCount() {
+  const count = getCart().reduce((total, item) => total + item.quantity, 0);
+  document.querySelectorAll("[data-cart-count]").forEach((element) => {
+    element.textContent = String(count);
+  });
+}
+
+function showToast(message) {
+  let toast = document.querySelector("[data-toast]");
+
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    toast.setAttribute("data-toast", "");
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 2600);
+}
+
+function openConfirmDialog({ title, message, confirmText, onConfirm }) {
+  let dialog = document.querySelector("[data-confirm-dialog]");
+
+  if (!dialog) {
+    dialog = document.createElement("div");
+    dialog.className = "confirm-backdrop";
+    dialog.setAttribute("data-confirm-dialog", "");
+    dialog.innerHTML = `
+      <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h2 id="confirm-title"></h2>
+        <p data-confirm-message></p>
+        <div class="confirm-actions">
+          <button class="button secondary" type="button" data-confirm-cancel>Cancel</button>
+          <button class="button primary" type="button" data-confirm-accept></button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(dialog);
+  }
+
+  pendingCartAction = onConfirm;
+  dialog.querySelector("#confirm-title").textContent = title;
+  dialog.querySelector("[data-confirm-message]").textContent = message;
+  dialog.querySelector("[data-confirm-accept]").textContent = confirmText;
+  dialog.classList.add("is-visible");
+}
+
+function closeConfirmDialog() {
+  const dialog = document.querySelector("[data-confirm-dialog]");
+  if (dialog) {
+    dialog.classList.remove("is-visible");
+  }
+  pendingCartAction = null;
+}
+
+function addToCart(productId, quantity) {
+  const product = products[productId];
+  if (!product) {
+    return;
+  }
+
+  const cart = getCart();
+  const existingItem = cart.find((item) => item.id === productId);
+
+  if (existingItem) {
+    existingItem.quantity += quantity;
+  } else {
+    cart.push({ ...product, quantity });
+  }
+
+  saveCart(cart);
+  updateCartCount();
+}
+
+function updateCartItemQuantity(productId, nextQuantity) {
+  const cart = getCart();
+  const item = cart.find((cartItem) => cartItem.id === productId);
+
+  if (!item) {
+    return;
+  }
+
+  if (nextQuantity <= 0) {
+    saveCart(cart.filter((cartItem) => cartItem.id !== productId));
+  } else {
+    item.quantity = nextQuantity;
+    saveCart(cart);
+  }
+
+  updateCartCount();
+  renderCart();
+}
+
+function renderCart() {
+  const itemsContainer = document.querySelector("[data-cart-items]");
+  const emptyState = document.querySelector("[data-cart-empty]");
+  const cartContent = document.querySelector("[data-cart-content]");
+  const totalElement = document.querySelector("[data-cart-total]");
+
+  if (!itemsContainer || !emptyState || !cartContent || !totalElement) {
+    return;
+  }
+
+  const cart = getCart();
+  const hasItems = cart.length > 0;
+
+  emptyState.hidden = hasItems;
+  cartContent.hidden = !hasItems;
+
+  itemsContainer.innerHTML = cart.map((item) => {
+    const subtotal = item.price * item.quantity;
+    return `
+      <article class="cart-item">
+        <div>
+          <p class="product-brand">${item.brand}</p>
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+        </div>
+        <div class="cart-quantity" aria-label="Quantity controls for ${item.name}">
+          <button class="quantity-button" type="button" aria-label="Decrease ${item.name}" data-cart-decrease="${item.id}">-</button>
+          <span>${item.quantity}</span>
+          <button class="quantity-button" type="button" aria-label="Increase ${item.name}" data-cart-increase="${item.id}">+</button>
+        </div>
+        <strong>${formatPrice(subtotal)}</strong>
+        <button class="icon-button" type="button" aria-label="Remove ${item.name}" data-remove-cart-item="${item.id}">x</button>
+      </article>
+    `;
+  }).join("");
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  totalElement.textContent = formatPrice(total);
+}
+
 document.addEventListener("click", (event) => {
   const languageButton = event.target.closest(".language-button");
 
@@ -111,6 +287,90 @@ document.addEventListener("click", (event) => {
     } catch (error) {
       // Local file previews can disable storage in some browsers.
     }
+  }
+
+  const addButton = event.target.closest("[data-add-to-cart]");
+  if (addButton) {
+    const quantityInput = document.querySelector("#quantity");
+    const quantity = Math.max(1, Number(quantityInput?.value || 1));
+    addToCart(addButton.dataset.productId, quantity);
+
+    const message = document.querySelector("[data-cart-message]");
+    if (message) {
+      message.textContent = `Added ${quantity} to cart.`;
+    }
+    showToast(`${products[addButton.dataset.productId].name} added to cart`);
+  }
+
+  const increaseButton = event.target.closest("[data-cart-increase]");
+  if (increaseButton) {
+    const productId = increaseButton.dataset.cartIncrease;
+    const item = getCart().find((cartItem) => cartItem.id === productId);
+    if (item) {
+      updateCartItemQuantity(productId, item.quantity + 1);
+    }
+  }
+
+  const decreaseButton = event.target.closest("[data-cart-decrease]");
+  if (decreaseButton) {
+    const productId = decreaseButton.dataset.cartDecrease;
+    const item = getCart().find((cartItem) => cartItem.id === productId);
+    if (item) {
+      updateCartItemQuantity(productId, item.quantity - 1);
+    }
+  }
+
+  const removeButton = event.target.closest("[data-remove-cart-item]");
+  if (removeButton) {
+    const productId = removeButton.dataset.removeCartItem;
+    const item = getCart().find((cartItem) => cartItem.id === productId);
+    openConfirmDialog({
+      title: "Remove item?",
+      message: `Remove ${item?.name || "this item"} from your cart?`,
+      confirmText: "Remove",
+      onConfirm: () => {
+        const updatedCart = getCart().filter((cartItem) => cartItem.id !== productId);
+        saveCart(updatedCart);
+        updateCartCount();
+        renderCart();
+      }
+    });
+  }
+
+  const clearButton = event.target.closest("[data-clear-cart]");
+  if (clearButton) {
+    openConfirmDialog({
+      title: "Clear cart?",
+      message: "This will remove all items from your cart.",
+      confirmText: "Clear cart",
+      onConfirm: () => {
+        saveCart([]);
+        updateCartCount();
+        renderCart();
+      }
+    });
+  }
+
+  if (event.target.closest("[data-confirm-cancel]")) {
+    closeConfirmDialog();
+  }
+
+  if (event.target.closest("[data-confirm-accept]")) {
+    if (pendingCartAction) {
+      pendingCartAction();
+    }
+    closeConfirmDialog();
+  }
+
+  const dialog = event.target.closest("[data-confirm-dialog]");
+  if (dialog && event.target === dialog) {
+    closeConfirmDialog();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeConfirmDialog();
   }
 });
 
@@ -127,9 +387,12 @@ if (savedLanguage) {
 
 document.querySelectorAll(".main-nav a").forEach((link) => {
   link.addEventListener("click", () => {
-    if (mainNav.classList.contains("is-open")) {
+    if (mainNav && menuToggle && mainNav.classList.contains("is-open")) {
       mainNav.classList.remove("is-open");
       menuToggle.setAttribute("aria-expanded", "false");
     }
   });
 });
+
+updateCartCount();
+renderCart();
